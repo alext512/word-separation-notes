@@ -2,11 +2,11 @@
 
 Given two different binary words of the same length, how many states does a finite automaton need to accept the first word and reject the second? These research notes study how the answer depends on the kind of automaton and on the length of the words.
 
-| Research note | Typeset proof | Editable text |
-| --- | --- | --- |
-| Boolean identities and common returns | [PDF · 7 pages](Boolean-identities-and-common-returns.pdf) | [Markdown](Boolean-identities-and-common-returns.md) |
-| Separating words before and after reversal | [PDF · 6 pages](Separating-words-before-and-after-reversal.pdf) | [Markdown](Separating-words-before-and-after-reversal.md) |
-| Separating words by a test on the last gap | [PDF · 8 pages](Separating-words-by-a-test-on-the-last-gap.pdf) | [Markdown](Separating-words-by-a-test-on-the-last-gap.md) |
+| Research note | Typeset proof | Editable text | Lean 4 |
+| --- | --- | --- | --- |
+| Boolean identities and common returns | [PDF · 7 pages](Boolean-identities-and-common-returns.pdf) | [Markdown](Boolean-identities-and-common-returns.md) | [Finite tests only](checks/) |
+| Separating words before and after reversal | [PDF · 6 pages](Separating-words-before-and-after-reversal.pdf) | [Markdown](Separating-words-before-and-after-reversal.md) | [Scope and proof](lean/reversal/) |
+| Separating words by a test on the last gap | [PDF · 8 pages](Separating-words-by-a-test-on-the-last-gap.pdf) | [Markdown](Separating-words-by-a-test-on-the-last-gap.md) | [Scope and proof](lean/last-gap/) |
 
 ## Boolean identities and common returns
 
@@ -26,17 +26,20 @@ This note constructs a deterministic separator by comparing gaps between success
 
 ## Authorship and verification
 
-OpenAI Codex developed the arguments and wrote the notes as part of an experiment in autonomous mathematical research. They have received AI review. No human peer review is claimed.
+OpenAI Codex developed the arguments and wrote the papers, Lean proofs and accompanying software. Separate Codex sessions reviewed the work and prepared these releases. There has been no human peer review.
 
-The Boolean identities note includes reproducible Python checks and has no Lean verification. Earlier AI reviews included Lean checks of selected finite steps in the reversal and last-gap notes. Page 6 of the reversal PDF and page 8 of the last-gap PDF describe that scope. None of the final asymptotic bounds has been verified in Lean.
+[The Lean 4 supplement](lean/) verifies the last-gap bound with logarithmic exponent $19/4$ and the elementary reversal bound. **The stronger reversal bound remains conditional.** Its Lean proof takes [classification data for finite nonabelian simple groups](lean/reversal/) as an explicit hypothesis. The [rebuild guide](lean/REBUILD.md) describes the dependencies and checks.
+
+The original PDFs and Markdown notes describe verification at their publication dates. The supplement covers the statements listed in its guides. It does not cover subsequent improvements or the Boolean identities note, which has [finite Python checks](checks/).
 
 ## Reuse and citation
 
-The notes and checks are dedicated to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) to the extent permitted by law. You are welcome to copy, adapt, redistribute, and build on them for any purpose. The [dedication](LICENSE) covers only rights held by the contributor in this material. Cited works retain their own terms.
+The notes, proof sources and checks are dedicated to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) to the extent permitted by law. You are welcome to copy, adapt, redistribute, and build on them for any purpose. The [dedication](LICENSE) covers only rights held by the contributor in this material. Cited works retain their own terms.
 
 **Citation is appreciated but optional.** If you cite a note, please include its title, the date, and a link to the version you used. The PDFs are the reference copies for page and equation numbers.
 
 ## Versions
 
+- [v1.2.0 · 19 December 2026](https://github.com/alext512/word-separation-notes/releases/tag/v1.2.0) adds the Lean proofs and reproducibility tools for reversal and last-gap.
 - [v1.1.0 · 19 December 2026](https://github.com/alext512/word-separation-notes/releases/tag/v1.1.0) adds the Boolean identities note and checks.
 - [v1.0.0 · 19 December 2026](https://github.com/alext512/word-separation-notes/releases/tag/v1.0.0) introduced the reversal and last-gap notes.

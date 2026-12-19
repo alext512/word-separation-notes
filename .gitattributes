@@ -1,3 +1,4 @@
 *.pdf binary
 *.md text eol=lf
 LICENSE text eol=lf
+lean/** text eol=lf

@@ -1,0 +1,67 @@
+{
+  "lean": "4.19.0",
+  "commit": "6caaee842e94",
+  "target": "x86_64-w64-windows-gnu",
+  "archive": {
+    "lean.zip": "2C197A74B6D9C4D46363E34E06591165ED848237BA66DE849F8B8D5539EB3895",
+    "leantar.zip": "10848B49FAC091BC07BFEE0AB426319E121F1103193F499C17BBD4E9CE604614",
+    "mathlib.zip": "B252D74A6B4E55EB2B8AFEF4A3B3226C899F4424D47248190266A86084F6A946",
+    "aesop.zip": "01EF46484F4C4A7A4E34251CB6BE381D1F3C12C1C85812B6562955E980847764",
+    "batteries.zip": "29F0ADA82AF20D19B3F136ACF762974C62B82A9933CAAE4C388A254EEB7BFB90",
+    "Cli.zip": "E469DB2CC172AFDD0C65D268A101A5C882AAE42E10DAF4DAB58EE1F8DA3957B5",
+    "importGraph.zip": "2FF5FE1EBD3B834B6107C83CAD74C4223A6385D76C932E205F49FB3BA19BB16C",
+    "LeanSearchClient.zip": "AEA005225FE3BD92BE5D533481C6AA93F4166D1D170A223B320E4FB6F5A2C24A",
+    "plausible.zip": "285D52214A2AA915726BAD9827BA0CFD8A083E3DF569EAFEB8A145A8FDE91B0A",
+    "proofwidgets.zip": "58C3625A456776521AC3755DBA09B19A78391F0F4461746D6B229B42E72ED59F",
+    "Qq.zip": "3751F7165643068F490717E313ED75ED606AED7A639F4489E70A66D1656FB76C"
+  },
+  "mathlibManifest": "5C6421B650BC87A2427A892A39E5522DC44543CA4AC1BD6E9F08D536C044A752",
+  "mathlibNFA": "A8CAF508922BBB2D39C7D486FE354687F78C1E3D35CF92B837CBAB1C0BFF00A2",
+  "packages": [
+    {
+      "name": "mathlib",
+      "url": "https://github.com/leanprover-community/mathlib4.git",
+      "rev": "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+    },
+    {
+      "name": "plausible",
+      "url": "https://github.com/leanprover-community/plausible",
+      "rev": "77e08eddc486491d7b9e470926b3dbe50319451a"
+    },
+    {
+      "name": "LeanSearchClient",
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "rev": "25078369972d295301f5a1e53c3e5850cf6d9d4c"
+    },
+    {
+      "name": "importGraph",
+      "url": "https://github.com/leanprover-community/import-graph",
+      "rev": "e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b"
+    },
+    {
+      "name": "proofwidgets",
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "rev": "c4919189477c3221e6a204008998b0d724f49904"
+    },
+    {
+      "name": "aesop",
+      "url": "https://github.com/leanprover-community/aesop",
+      "rev": "5d50b08dedd7d69b3d9b3176e0d58a23af228884"
+    },
+    {
+      "name": "Qq",
+      "url": "https://github.com/leanprover-community/quote4",
+      "rev": "fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02"
+    },
+    {
+      "name": "batteries",
+      "url": "https://github.com/leanprover-community/batteries",
+      "rev": "f5d04a9c4973d401c8c92500711518f7c656f034"
+    },
+    {
+      "name": "Cli",
+      "url": "https://github.com/leanprover/lean4-cli",
+      "rev": "02dbd02bc00ec4916e99b04b2245b30200e200d0"
+    }
+  ]
+}
