@@ -4,15 +4,15 @@ Given two different binary words of the same length, how many states does a fini
 
 | Research note | Typeset proof | Editable text | Lean 4 |
 | --- | --- | --- | --- |
-| Boolean identities and common returns | [PDF · 7 pages](Boolean-identities-and-common-returns.pdf) | [Markdown](Boolean-identities-and-common-returns.md) | [Finite tests only](checks/) |
+| Boolean identities and common returns | [PDF · 11 pages](Boolean-identities-and-common-returns.pdf) | [Markdown](Boolean-identities-and-common-returns.md) | [Finite tests only](checks/) |
 | Separating words before and after reversal | [PDF · 6 pages](Separating-words-before-and-after-reversal.pdf) | [Markdown](Separating-words-before-and-after-reversal.md) | [Scope and proof](lean/reversal/) |
 | Separating words by a test on the last gap | [PDF · 8 pages](Separating-words-by-a-test-on-the-last-gap.pdf) | [Markdown](Separating-words-by-a-test-on-the-last-gap.md) | [Scope and proof](lean/last-gap/) |
 
 ## Boolean identities and common returns
 
-For every sufficiently large length $L$, one can choose two binary strings with matching letter counts that are hard to separate in either direction by a nondeterministic finite automaton (NFA). The note raises the leading coefficient of the logarithmic lower bound from 1 in the classical period construction to about 1.039, using natural logarithms. The result leaves the optimal growth rate undetermined.
+For every sufficiently large length $L$, one can choose two binary strings with matching letter counts that are hard to separate in either direction by a nondeterministic finite automaton (NFA). The second edition raises the leading coefficient of $\ln L$ from about 1.03904 in the [first edition](https://github.com/alext512/word-separation-notes/releases/tag/v1.1.0) to $`1/\ln(1+\sqrt{2})`$, about 1.13459.
 
-The proof uses Fibonacci words to make both strings act identically on every small NFA. A related construction gives a single word that makes certain operations on sets of states reversible across all transition tables of a given size. The [finite checks](checks/) include all 262,144 binary tables on three states.
+The new proof allows copies of a word to overlap. It cuts the possible paths through those copies in order, even when two cuts share a vertex. The optimality result applies only to a specified way of extending one marker at a time. The paper also gives a common word that makes certain operations on sets of states reversible across all transition tables of a given size. The [finite checks](checks/) include a direct comparison of two encoded words on all 262,144 binary tables on three states.
 
 ## Separating words before and after reversal
 
@@ -40,6 +40,7 @@ The notes, proof sources and checks are dedicated to the public domain under [CC
 
 ## Versions
 
+- [v1.3.0 · 19 December 2026](https://github.com/alext512/word-separation-notes/releases/tag/v1.3.0) replaces the Boolean paper with its second edition and expands the finite checks.
 - [v1.2.0 · 19 December 2026](https://github.com/alext512/word-separation-notes/releases/tag/v1.2.0) adds the Lean proofs and reproducibility tools for reversal and last-gap.
 - [v1.1.0 · 19 December 2026](https://github.com/alext512/word-separation-notes/releases/tag/v1.1.0) adds the Boolean identities note and checks.
 - [v1.0.0 · 19 December 2026](https://github.com/alext512/word-separation-notes/releases/tag/v1.0.0) introduced the reversal and last-gap notes.
