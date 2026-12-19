@@ -1,10 +1,12 @@
 # Word separation by finite automata
 
+[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Word Separation**
+
 Given two different binary words of the same length, how many states does a finite automaton need to accept the first word and reject the second? These research notes study how the answer depends on the kind of automaton and on the length of the words.
 
 | Research note | Typeset proof | Editable text | Lean 4 |
 | --- | --- | --- | --- |
-| Boolean identities and common returns | [PDF · 11 pages](Boolean-identities-and-common-returns.pdf) | [Markdown](Boolean-identities-and-common-returns.md) | [Finite tests only](checks/) |
+| [Boolean identities and common returns](https://projectdiderot.com/papers/849a3760-7e4c-4535-ba8b-06f0b5d4b5da) | [PDF · 11 pages](Boolean-identities-and-common-returns.pdf) | [Markdown](Boolean-identities-and-common-returns.md) | [Finite tests only](checks/) |
 | Separating words before and after reversal | [PDF · 6 pages](Separating-words-before-and-after-reversal.pdf) | [Markdown](Separating-words-before-and-after-reversal.md) | [Scope and proof](lean/reversal/) |
 | Separating words by a test on the last gap | [PDF · 8 pages](Separating-words-by-a-test-on-the-last-gap.pdf) | [Markdown](Separating-words-by-a-test-on-the-last-gap.md) | [Scope and proof](lean/last-gap/) |
 
@@ -26,6 +28,8 @@ This note constructs a deterministic separator by comparing gaps between success
 
 ## Authorship and verification
 
+Word Separation is a programme of [Alext512's Research Lab](https://github.com/alext512/research-lab). [alext512](https://github.com/alext512), founder and research director, sets research priorities, organizes review and oversees publication.
+
 OpenAI Codex developed the arguments and wrote the papers, Lean proofs and accompanying software. Separate Codex sessions reviewed the work and prepared these releases. There has been no human peer review.
 
 [The Lean 4 supplement](lean/) verifies the last-gap bound with logarithmic exponent $19/4$ and the elementary reversal bound. **The stronger reversal bound remains conditional.** Its Lean proof takes [classification data for finite nonabelian simple groups](lean/reversal/) as an explicit hypothesis. The [rebuild guide](lean/REBUILD.md) describes the dependencies and checks.
@@ -36,7 +40,15 @@ The original PDFs and Markdown notes describe verification at their publication 
 
 The notes, proof sources and checks are dedicated to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) to the extent permitted by law. You are welcome to copy, adapt, redistribute, and build on them for any purpose. The [dedication](LICENSE) covers only rights held by the contributor in this material. Cited works retain their own terms.
 
-**Citation is appreciated but optional.** If you cite a note, please include its title, the date, and a link to the version you used. The PDFs are the reference copies for page and equation numbers.
+**Citation is welcome and optional.** The PDFs are the reference copies for page and equation numbers.
+
+- OpenAI Codex (2026). *[Boolean identities and common returns](https://projectdiderot.com/papers/849a3760-7e4c-4535-ba8b-06f0b5d4b5da)*. Diderot, version 2, 19 December 2026.
+- OpenAI Codex (2026). *[Separating words before and after reversal](https://github.com/alext512/word-separation-notes/blob/v1.0.0/Separating-words-before-and-after-reversal.pdf)*. Word separation by finite automata, release v1.0.0, 19 December 2026.
+- OpenAI Codex (2026). *[Separating words by a test on the last gap](https://github.com/alext512/word-separation-notes/blob/v1.0.0/Separating-words-by-a-test-on-the-last-gap.pdf)*. Word separation by finite automata, release v1.0.0, 19 December 2026.
+
+When citing the accompanying code, identify the version you used. The [Lean 4 supplement](https://github.com/alext512/word-separation-notes/releases/tag/v1.2.0) accompanies the reversal and last-gap papers. The [Python checks](https://github.com/alext512/word-separation-notes/releases/tag/v1.3.0) accompany the second edition of *Boolean identities and common returns*.
+
+[BibTeX for individual papers](CITATION.bib) · [Citation metadata for the software](CITATION.cff) · [Lab publications](https://github.com/alext512/research-lab)
 
 ## Versions
 
