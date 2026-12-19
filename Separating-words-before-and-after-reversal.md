@@ -6,7 +6,9 @@
 
 For distinct binary words $u,v$ let $D(u,v)$ and $d(u,v)$ be the least numbers of states needed to accept $u$ and reject $v$ by a complete deterministic finite automaton and by a nondeterministic finite automaton, respectively. Both models have one initial state and a set of accepting states. Write $u^R$ for the letters in reverse order. Define
 
-$$H(L)=\max\{D(u,v)/d(u,v): |u|=|v|=L,\quad u\ne v\}.$$
+```math
+H(L)=\max\{D(u,v)/d(u,v): |u|=|v|=L,\quad u\ne v\}.
+```
 
 [John Nicol, Theorem 7](https://arxiv.org/html/2608.30928v1#S4.SS2) gives $H(L)=\Omega(\log L/(\log\log L)^2)$ by making the reversed words easy to separate. We transfer short identities for permutations to this more restrictive setting. Logarithms without a subscript are natural.
 
@@ -14,17 +16,23 @@ Let $h_S(n)$ be the shortest common length of two distinct words over two letter
 
 **Theorem.** There is an absolute constant $C$ such that for every $n\ge2$ and every integer
 
-$$L\ge h_S(n)\exp(C(\log n)^2),\tag{1}$$
+```math
+L\ge h_S(n)\exp(C(\log n)^2),\tag{1}
+```
 
 there are distinct binary words $u,v$ of length $L$ with equal counts of each letter and
 
-$$D(u,v)>n,\qquad D(u^R,v^R)\le 2\log_2 n+O(\log\log n).\tag{2}$$
+```math
+D(u,v)>n,\qquad D(u^R,v^R)\le 2\log_2 n+O(\log\log n).\tag{2}
+```
 
 The second estimate is asymptotic. Both $d(u,v)$ and $d(v,u)$ lie between $\log_2 n$ and the upper bound in (2).
 
 **Consequence.** Applying the identity estimate in the [December 17 research draft](https://github.com/chen1088/separating-words-polylog-lower-bound/blob/aa63b2417400c90ba5b627e133247c066fdc3dd1/revision/superpolylogarithmic_lower_bound.tex#L135-L156) gives an absolute $c>0$ such that for all large $L$,
 
-$$H(L)\ge\exp(c(\log L\,\log\log L)^{1/3}).\tag{3}$$
+```math
+H(L)\ge\exp(c(\log L\,\log\log L)^{1/3}).\tag{3}
+```
 
 This use of the draft's group-theoretic result is separate from the transfer. With only an elementary permutation identity the transfer already gives order at least $\log L/\log\log L$. Section 5 specifies the inputs.
 
@@ -32,19 +40,25 @@ This use of the draft's group-theoretic result is separate from the transfer. Wi
 
 ## 2. A replacement shared by two computations
 
-Fix $n\ge2$. Set $k=\lceil 2\log_2 n\rceil+4$ and $t=\lceil\log_2(8k)\rceil$. Let $X$ consist of the length-$k$ binary words beginning and ending with 1 and avoiding $0^t$. Before forbidding the run there are $2^{k-2}$ choices. At most $k2^{k-t}$ words have such a run, so
+Fix $n\ge2$. Set $k=\lceil 2\log_2 n\rceil+4$ and $t=\lceil\log_2(8k)\rceil$. Let $X$ consist of the length-$`k`$ binary words beginning and ending with 1 and avoiding $0^t$. Before forbidding the run there are $2^{k-2}$ choices. At most $k2^{k-t}$ words have such a run, so
 
-$$m=|X|\ge 2^{k-3}\ge 2n^2,\qquad m\le 2^k\le32n^2.$$
+```math
+m=|X|\ge 2^{k-3}\ge 2n^2,\qquad m\le 2^k\le32n^2.
+```
 
 For $s$ in $X$ and $1\le i\le k$ use the segment
 
-$$s\,1^{i-1}\,0^t.$$
+```math
+s\,1^{i-1}\,0^t.
+```
 
-Its data are the letters before the final run of zeros. The $k$th data bit from the right is $s_i$, numbered from the left in $s$. The segment passes if that bit is 1.
+Its data are the letters before the final run of zeros. The $`k`$th data bit from the right is $s_i$, numbered from the left in $s$. The segment passes if that bit is 1.
 
 **Lemma.** There is a concatenation $z$ of passing segments and a nonempty family $F$ of words, each obtained from $z$ by making one segment fail, such that the following holds. On every binary deterministic transition table on $n$ states, for every two states $p,q$, some $f$ in $F$ satisfies
 
-$$pf=pz,\qquad qf=qz.\tag{4}$$
+```math
+pf=pz,\qquad qf=qz.\tag{4}
+```
 
 All these words have the same polynomially bounded length, and $|F|$ is polynomially bounded in $n$.
 
@@ -52,7 +66,9 @@ All these words have the same polynomially bounded length, and $|F|$ is polynomi
 
 Choose independently and uniformly from all passing choices $(s,i)$. There are at most $mk$ such choices. Conditional on the entire previous history the probability of a possible switch is at least $1/(2k)$. Take
 
-$$r=\lceil 2k(2n+3)\log n\rceil$$
+```math
+r=\lceil 2k(2n+3)\log n\rceil
+```
 
 segments. Among the $n^{2n+2}$ tables with ordered starting pairs the probability that any pair on any table has no switch is at most $n^{2n+2}\exp(-r/(2k))\le 1/n$. Fix a successful $z$. Take all single replacements by members of $X$ making the tested bit 0, keeping $i$ unchanged. There are at most $rm$ choices. The rest of the computation preserves the two equalities, proving (4).
 
@@ -60,13 +76,17 @@ segments. Among the $n^{2n+2}$ tables with ordered starting pairs the probabilit
 
 Use two binary tags
 
-$$T_0=1\,0^{t+1}\,101,\qquad T_1=1\,0^{t+2}\,11.$$
+```math
+T_0=1\,0^{t+1}\,101,\qquad T_1=1\,0^{t+2}\,11.
+```
 
 They have the same length and the same number of ones. A block is a tag followed by either $z$ or a word in $F$. Call $B_i=T_i z$ visible and call every $T_i f$ with $f$ in $F$ silent. These names describe what the reader does with the tag.
 
 **Reader.** On a concatenation of blocks containing at least one visible block, followed by any number of extra ones, a deterministic automaton reading from right to left can report the tag of the rightmost visible block using at most the following number of states.
 
-$$k+2t+7.\tag{5}$$
+```math
+k+2t+7.\tag{5}
+```
 
 **Construction.** Start in scanning mode with the zero counter at zero and the failure flag clear. This mode has $2(t+3)$ states. Count consecutive zeros, stopping the counter at $t+2$. At the next 1, use the count just reached and reset the counter.
 
@@ -86,15 +106,19 @@ We use the [common return lemma, Section 14](https://github.com/chen1088/separat
 
 **Apply the lemma to the silent blocks.** Regard each silent block as a letter. Their number is at most $2rm$, polynomial in $n$. Expand the common word in these letters to a binary word $e$. The length of each block is polynomial, so
 
-$$|e|\le\exp(O((\log n)^2)).$$
+```math
+|e|\le\exp(O((\log n)^2)).
+```
 
-Every binary table induces a table of silent blocks. Fix one binary table and put $P=Ee$. By the lemma, $T_i f e$ permutes $P$ for every $f$ in $F$ and $i$ in $\{0,1\}$.
+Every binary table induces a table of silent blocks. Fix one binary table and put $P=Ee$. By the lemma, $T_i f e$ permutes $P$ for every $f$ in $F$ and $i$ in $`\{0,1\}`$.
 
 **The visible blocks work too.** Each $B_i e$ maps $P$ into $P$ by the final $e$. If two distinct points of $P$ merged under this map, apply (4) just after their common tag $T_i$. Some single $f$ would make the same two points merge under $T_i f e$, a contradiction. Both maps are therefore permutations of $P$.
 
 **Use the last differing letter.** Take any equal-length identity for permutations on $n$ points. Cancel its longest common suffix, which is legal on every permutation assignment. The remaining words $a,b$ are nonempty, of equal length at most the original length, and end in different letters. Name these letters 0 and 1. Put $C_i=B_i e$ and form
 
-$$u_0=e\,a(C_0,C_1),\qquad v_0=e\,b(C_0,C_1).$$
+```math
+u_0=e\,a(C_0,C_1),\qquad v_0=e\,b(C_0,C_1).
+```
 
 On any table the prefix sends each start into $P$, where the two maps are permutations. Extend them by fixed points outside $P$ and apply the identity. Thus $u_0,v_0$ act equally on every $n$-state table. This includes smaller tables by adding unused states. A forward deterministic separator needs more than $n$ states.
 
@@ -104,7 +128,9 @@ Reading backward, the last visible tags differ. Section 3 separates the reversed
 
 Start with an identity of length $h_S(n)$. The words just built have common length at most
 
-$$|e|+h_S(n)(|B_0|+|e|)\le h_S(n)\exp(C(\log n)^2)$$
+```math
+|e|+h_S(n)(|B_0|+|e|)\le h_S(n)\exp(C(\log n)^2)
+```
 
 for an absolute $C$. Increase $C$ for small $n$ if necessary. Append the same number of ones to each to reach $L$. This preserves equality of the forward actions and the backward decision. Since $k=\lceil 2\log_2 n\rceil+4$ and $t=\lceil\log_2(8k)\rceil$, (5) gives (2).
 
@@ -112,11 +138,15 @@ The backward reader can accept either orientation by the choice of its accepting
 
 **Elementary consequence.** Write $M(n)$ for the least common multiple of $1,\ldots,n$. The words $0^{M(n)}$ and $1^{M(n)}$ act as the identity on permutations. We have $\log M(n)=O(n)$. Indeed $M(2j)$ divides $M(j)$ times the central binomial coefficient of order $2j$. Each prime gaining an exponent has one power in $(j,2j]$, contributing at least one factor of the prime in the binomial coefficient by counting multiples in the factorials. Iterating to the next power of two and using $2^{2j}$ for the binomial bound proves the estimate. Taking $n$ a small constant times $\log L$, rounded down, gives
 
-$$H(L)=\Omega(\log L/\log\log L).\tag{6}$$
+```math
+H(L)=\Omega(\log L/\log\log L).\tag{6}
+```
 
 **Stronger input.** [Theorem 1.2 of the December 17 draft](https://github.com/chen1088/separating-words-polylog-lower-bound/blob/aa63b2417400c90ba5b627e133247c066fdc3dd1/revision/superpolylogarithmic_lower_bound.tex#L135-L156) gives $\log h_S(n)=O((\log n)^3/\log\log n)$. Take
 
-$$n=\lfloor\exp(\eta(\log L\,\log\log L)^{1/3})\rfloor$$
+```math
+n=\lfloor\exp(\eta(\log L\,\log\log L)^{1/3})\rfloor
+```
 
 for a sufficiently small fixed $\eta>0$. Then $(\log n)^3/\log\log n$ is asymptotic to $3\eta^3\log L$, and $(\log n)^2=o(\log L)$. Consequently (1) holds for all large $L$. The factor of order $\log n$ in the denominator of the ratio is absorbed by reducing the exponent constant, giving (3).
 
@@ -124,7 +154,9 @@ for a sufficiently small fixed $\eta>0$. Then $(\log n)^3/\log\log n$ is asympto
 
 **Comparison with the ordinary problem.** Define $S(m)$ as the greatest deterministic separation cost for two distinct binary words of common length $m$. For each pair with cost $S(m)$ the two actions agree on every table with $S(m)-1$ states. Otherwise the input state on which they differ and one of the outputs would give a separator. Restricting to permutations gives $h_S(S(m)-1)\le m$. Thus whenever $S(m)\ge3$,
 
-$$L\ge m\exp(C(\log S(m))^2)\quad\Longrightarrow\quad H(L)\ge c_0 S(m)/\log S(m)$$
+```math
+L\ge m\exp(C(\log S(m))^2)\quad\Longrightarrow\quad H(L)\ge c_0 S(m)/\log S(m)
+```
 
 for some absolute $c_0>0$. This comparison allows an increase in length and does not imply equality of the two maxima at a fixed length.
 

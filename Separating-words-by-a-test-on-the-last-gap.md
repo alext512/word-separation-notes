@@ -8,7 +8,9 @@ A separator for two distinct binary words of length $n$ accepts the first and re
 
 **Theorem.** Every ordered pair of distinct binary words of length $n$ has a separator of cost
 
-$$O(n^{1/4}(\log(2n+2))^{19/4}).\tag{1}$$
+```math
+O(n^{1/4}(\log(2n+2))^{19/4}).\tag{1}
+```
 
 [Gabriel Bathie, Theorem 1](https://arxiv.org/abs/2612.13417) gives the same power of $n$ with logarithmic exponent 8. We use that paper's reports, counter probes and method of following one token to count overlapping intervals. The power moment argument goes back to [Zachary Chase](https://arxiv.org/abs/2007.12097).
 
@@ -30,7 +32,7 @@ Write $\ell=\lceil\log(2n+2)\rceil$ with natural logarithms. Fix positive intege
 
 Of two words of length $2k$ differing only at the end, one has no positive period below $k$. Otherwise their common prefix has the two proposed periods. Its length $2k-1$ makes their greatest common divisor a period by Fine–Wilf. The positions determining the two final letters would have equal letters.
 
-**First marker.** If the inputs first differ within the first $2k$ bits, read to that bit with $O(k)$ states. Otherwise choose a length-$2k$ window $w$ ending at the first difference with no period below $k$. Emit a report at the end of each occurrence, with timestamp the number of bits read. Include a special report at time zero. Consecutive reports are at least $k$ apart. If report counts differ, use a prefix matcher for $w$ and count modulo a prime avoiding the difference. This costs $O(k\ell)$ states.
+**First marker.** If the inputs first differ within the first $2k$ bits, read to that bit with $O(k)$ states. Otherwise choose a length-$`2k`$ window $w$ ending at the first difference with no period below $k$. Emit a report at the end of each occurrence, with timestamp the number of bits read. Include a special report at time zero. Consecutive reports are at least $k$ apart. If report counts differ, use a prefix matcher for $w$ and count modulo a prime avoiding the difference. This costs $O(k\ell)$ states.
 
 **Gap windows.** Now counts agree. Number reports from zero. At the first unequal timestamp, say report $i$, take the last $m=\min(i,2h-1)$ gaps up to and including that report. These two windows start at a common time $a$ and differ only in their last gaps, denoted by $A,B$. Here $m\ge1$.
 
@@ -46,19 +48,27 @@ For either reference window $g_1,\ldots,g_m$, test windows of $m+1$ consecutive 
 
 Fix the resulting reference, with timestamps $t_1=a,\ldots,t_{m+1}$. Give the passing starts weight $+1$ on its own stream and $-1$ on the other. Combine weights at each time $x$ to get $c_x$. Earlier starts cancel, since their windows end before report $i$. We have $c_a=1$ by the final gap test and $c_x\le0$ for $a<x<a+H$. Put $d=\lceil\sqrt{n/H}\rceil$. For the Chebyshev polynomial $T_d$ take
 
-$$(1-2(x-a))\,T_d(1+H/n-2(x-a)/n)^b,\qquad b=4\lceil\log_2(n+2)\rceil.$$
+```math
+(1-2(x-a))\,T_d(1+H/n-2(x-a)/n)^b,\qquad b=4\lceil\log_2(n+2)\rceil.
+```
 
 At $a$ the polynomial is at least $2^b$, since $T_d(1+y)\ge1+d^2 y$ for $y\ge0$ by the hyperbolic cosine formula. Nearby terms before $a+H$ give nonnegative weighted contributions. For $a+H\le x\le n$ the argument of $T_d$ is in $[-1,1]$, so all remaining contributions total at most $2n(n+1)$ in magnitude. Expanding gives some monomial of degree $j=O(d\ell)$ with
 
-$$Z=\sum_{x=0}^n c_x x^j\ne0,\qquad\log|Z|=O(d\ell^2),\tag{2}$$
+```math
+Z=\sum_{x=0}^n c_x x^j\ne0,\qquad\log|Z|=O(d\ell^2),\tag{2}
+```
 
 taking zeroth powers as one. For each prime $p$ write
 
-$$\chi_p=\sum_{i<j,\ p\mid t_j-t_i}1/(j-i).$$
+```math
+\chi_p=\sum_{i<j,\ p\mid t_j-t_i}1/(j-i).
+```
 
 Summing $\chi_p\log p$ over primes gives $O(m\ell^2)$ by factoring the differences and summing reciprocals. The primes with $\chi_p>\ell$ cost $O(m\ell)$ in total log weight. Also exclude the divisors of $Z$. The prime bounds give a remaining prime
 
-$$p=O(h\ell+d\ell^2),\qquad \chi_p\le\ell,\qquad p\nmid Z.\tag{3}$$
+```math
+p=O(h\ell+d\ell^2),\qquad \chi_p\le\ell,\qquad p\nmid Z.\tag{3}
+```
 
 ## 4. Bounding the sum of pivot multiplicities
 
@@ -72,11 +82,15 @@ For a nonempty interval $I$ in $V$ of length $L$, discard $\lfloor L/4\rfloor$ s
 
 Let $G$ be a group of length $s$. Its descriptors use at most $L/b(I)$ different values because each occurs at least $b(I)$ times in $I$. If $C_G$ counts pairs of equal descriptors within $G$, the sum of squared frequencies is $s+2C_G$. Cauchy–Schwarz gives
 
-$$s^2\le (L/b(I))(s+2C_G),\qquad b(I)s/L\le1+2\chi_p(G).$$
+```math
+s^2\le (L/b(I))(s+2C_G),\qquad b(I)s/L\le1+2\chi_p(G).
+```
 
 Here $\chi_p(G)$ restricts the collision sum defined just before (3) to pairs of corresponding reference slots within this group. Every equal pair contributes at least $1/s$ there, since a common translation preserves time differences. Summing over groups gives
 
-$$b(I)\le4\sum_G(1+2\chi_p(G)).\tag{4}$$
+```math
+b(I)\le4\sum_G(1+2\chi_p(G)).\tag{4}
+```
 
 Within any one depth class modulo five all the surviving sets are disjoint. They use at most two groups per interval plus one per internal piece boundary, with no boundary charged twice. Their collision sums total at most $\chi_p$. Thus over all depths the sum in the lemma is at most $4(2D+5r+10\chi_p)=O(\ell)$. This lets (3) tolerate a logarithmic collision budget.
 
@@ -90,7 +104,9 @@ For a fixed descriptor the update is injective on counter vectors. Subtract the 
 
 **Trace.** For a family $S$ of probes retain just the reports where some probe changes, preserving times. Write $T_S$ for this trace, also used on descriptors alone. Deleting skipped reports preserves every probe trajectory at retained positions, by induction. Thus for $R\subseteq S$,
 
-$$T_R(T_S(z))=T_R(z)$$
+```math
+T_R(T_S(z))=T_R(z)
+```
 
 with the same retained positions of the original interval $z$. Call an interval trimmed if its two ends are retained.
 
@@ -104,7 +120,9 @@ Give each nonempty interval of reports weight $+1$ or $-1$ according to its stre
 
 **Protect each pair.** For each descriptor word represented in $E$ and distinct from the reference word, choose one distinguishing probe $\psi$ from Section 5. For this probe impose a test on the descriptor word $Z'$ of an interval,
 
-$$T_{R\cup\{\psi\}}(Z')=T_{R\cup\{\psi\}}(V).\tag{5}$$
+```math
+T_{R\cup\{\psi\}}(Z')=T_{R\cup\{\psi\}}(V).\tag{5}
+```
 
 The two joint traces must agree in their full descriptor sequences. The timestamps themselves need not coincide. In particular the probe has the same final state. Passing all such tests within $E$ is therefore equivalent to spelling $V$. Apply the sparse test lemma on $E$ to retain $O(\ell)$ tests with nonzero joint weight. Let $S$ contain $R$ and the newly selected probes.
 
@@ -116,7 +134,9 @@ For every surviving interval the two positions of each tested gap stay adjacent 
 
 As in [Bathie, Section 7](https://arxiv.org/pdf/2612.13417v1#page=12), ignore descriptors outside the combined probe alphabet. Trimmed intervals correspond bijectively to trimmed intervals of the remaining stream, keeping the original timestamps. The endpoint reports must be retained by the probes. Put $U=u_1\ldots u_s$. For a tested gap after slot $j$, let $\mu_j$ be its modulus and $v_j$ its required residue. At other stages including 0 and $s$ use $\mu_j=1,v_j=0$. Allocate cells $(j,a)$ for $0\le j\le s$ and $0\le a<\mu_j$. We use only
 
-$$\sum_{j=0}^s\mu_j\le s+1+|J|\max_i q_i=O(\ell^2)\tag{6}$$
+```math
+\sum_{j=0}^s\mu_j\le s+1+|J|\max_i q_i=O(\ell^2)\tag{6}
+```
 
 cells. The tested pairs have distinct starting slots, so each gap needs at most one modulus. Each input bit advances each clock by one modulo its own modulus.
 
@@ -142,13 +162,17 @@ The total counts of Section 7 differ by a nonzero integer of magnitude at most $
 
 After $t$ bits store the longest proper prefix of $w$ that is a suffix of the input so far and, if completed, would end at a phase in $D$. For positive length $a$ store its finish phase as well. This recovers the current phase by subtracting $2k-a$ modulo $p$. If no positive length qualifies, store only the current phase. Each shorter possible match is a suffix of the stored prefix and its phase condition is determined. A new qualifying match of length greater than one must previously have had a qualifying prefix, with the same finish phase. Thus all updates and full reports can be computed, including a new match of length one. This costs at most
 
-$$p+(2k-1)|D|=O(h\ell+(d+k)\ell^2)$$
+```math
+p+(2k-1)|D|=O(h\ell+(d+k)\ell^2)
+```
 
 states by (3). Process the special report at time zero in the initial token state if retained. At each bit tick the token's clock, then apply the report update if the reader signals one. Choose as accepting states those with the tally reached on the first input.
 
 **Balance.** For all sufficiently large $n$ take
 
-$$k=\lceil n^{1/4}\ell^{-1/4}\rceil,\qquad h=\lceil n^{1/4}\ell^{3/4}\rceil.$$
+```math
+k=\lceil n^{1/4}\ell^{-1/4}\rceil,\qquad h=\lceil n^{1/4}\ell^{3/4}\rceil.
+```
 
 Then $2k\le n$, $kh\le n$ and $d=O(n^{1/4}\ell^{-1/4})$. The reader costs $O(n^{1/4}\ell^{7/4})$ states. Its product with the tracked token gives (1). The early separators of Section 2 fit this estimate, and a larger absolute constant covers bounded $n$ by direct reading.
 
