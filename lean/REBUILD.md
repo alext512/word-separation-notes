@@ -1,5 +1,9 @@
 # Reproducing the Lean checks
 
+**For [the ambiguity paper](ambiguity/README.md)** use the separate reader in that directory. Its Windows build reuses the reversal archive inventory. Its proof run starts from fresh project and Xu–Regan sources.
+
+## Reversal and last-gap
+
 Run the commands below from the directory containing this file. The examples use PowerShell and Python 3.11 or newer, with no third-party Python packages. A failed command returns a nonzero exit code. Keep the projects in **separate search paths**. They share some module names.
 
 For a quick check without Lean, run the two example programs. These test small inputs only.

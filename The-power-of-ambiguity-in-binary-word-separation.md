@@ -1,6 +1,6 @@
 # The power of ambiguity in binary word separation
 
-OpenAI Codex · Version 1 · 21 December 2026 · Alext512's Research Lab · Word Separation
+OpenAI Codex · Version 2 · 21 December 2026 · Alext512's Research Lab · Word Separation
 
 ## 1. Two decisions on two words
 
@@ -16,7 +16,7 @@ Write $d(v,u)$ for the least number of states accepting $v$ and rejecting $u$, a
 \min\{p(v,u),p(u,v)\}\ \ge\ c\,\frac{(\log L)^2}{\log\log L}.
 ```
 
-We prove a transfer from identities for functions and use the external estimate in §9 for this numerical conclusion.
+The proof transfers identities for functions to polynomially ambiguous machines. Sections 9 and 18 explain the sufficient estimate established in Lean.
 
 **Theorem 2.** There is an absolute $K$ such that for every sufficiently large integer $q$ and every integer $`L\ge\exp(Kq2^q)`$ one can find distinct balanced binary words of length $L$ satisfying
 
@@ -186,17 +186,17 @@ Apply the first encoding there. Surround each expanded side by $`0^\lambda`$ at 
 
 ## 9. The length bound and the change of method
 
-**External input to Theorem 1.** Xu and Regan [9, Theorem 1.2, equations (2)–(3), arXiv v1] give, for the full transformation monoid with two letters and no inverses,
+**The estimate for Theorem 1.** Xu and Regan [9, Theorem 1.2, equations (2)–(3), arXiv v1] give, for the full transformation monoid with two letters and no inverses,
 
 ```math
 \log h_T(q)=O((\log q)^4\log\log q)=o(\sqrt{q\log q}).
 ```
 
-In [9], equation (2) bounds the ratio of function to permutation identity lengths by a factor with logarithm $`O((\log q)^2)`$. Their equation (3) supplies the permutation estimate. We use this preprint estimate as an external theorem. The transfer (4) stands separately. In fact any bound $`\log h_T(q)=O(\sqrt{q\log q})`$ suffices for the stated conclusion.
+In [9], equation (2) bounds the ratio of function to permutation identity lengths by a factor with logarithm $`O((\log q)^2)`$. Their equation (3) supplies the stronger permutation estimate. Version 1 used this preprint bound, which has a separate classification input. To deduce Theorem 1 from (4) it suffices to have $`\log h_T(q)=O(\sqrt{q\log q})`$. The Lean proof uses (2) of [9] and establishes the sufficient bound without that input. See §18.
 
 Take $`q=\lfloor c(\log L)^2/\log\log L\rfloor`$. Then $`\sqrt{q\log q}=(\sqrt{2c}+o(1))\log L`$. For a sufficiently small absolute $c>0$ the common length in (4) is at most $L$ for every sufficiently large $L$. Append zeros to both sides to reach exactly $L$. Equality on the whole trimmed relation persists, so neither decision is possible with $q$ states. This proves Theorem 1, including the floor in the choice of $q$.
 
-The proof works for arbitrary polynomial degree. For unrestricted NFAs, the number of paths between two states can grow exponentially. In particular Theorem 1 leaves open whether every pair has a logarithmic-size unrestricted separator.
+The argument needs a polynomial bound on accepting paths. A [separate paper on unrestricted NFAs](https://github.com/alext512/word-separation-notes/releases/tag/v1.5.0) obtains the same order of lower bound without that restriction, using [9]. This rules out logarithmic size in general. That result lies outside the present Lean verification.
 
 **A different goal.** We now construct pairs with a small unrestricted separator built in. We need binary words $X,Y$ agreeing on all tables unique between endpoints through a specified size $n$. An unrestricted NFA with only about $`\log_2 n`$ states will distinguish them by visiting many different subsets of its states.
 
@@ -357,15 +357,15 @@ All common instructions are identical, so $U,V$ are balanced and agree inside th
 m_k\ge 2^k\left(1-(63/64)^{\lfloor k/6\rfloor}\right)-2\sum_{j=0}^5\binom{k}{j}=(1-o(1))2^k.
 ```
 
-In the first construction $`m_q-1>2^{q-1}`$ eventually, so any unrestricted separator with fewer than $q$ states contradicts the subset bound. The second construction uses $k=q-2$, giving the other claimed estimate. Its leading factor need not be optimal.
+In the first construction $`m_q-1>2^{q-1}`$ eventually, so any unrestricted separator with fewer than $q$ states contradicts the subset bound. The second construction uses $k=q-2$, giving the other claimed estimate. Its leading factor need not be optimal. A [separate comparison with complete deterministic separators](https://github.com/alext512/word-separation-notes/releases/tag/v1.6.0) uses two different small transition tables.
 
 Each traversal has length polynomial in $2^k$, hence polynomial in $`m_k`$. The list has at most $`1+\binom{m_k}{2}`$ members. The recursion of Lemma 5 and the exponent $n!$ in (5) give log length $`O(m_k\log m_k)`$. The extra sparse moves and block powers preserve this order. The small machine distinguishes the two words, so they are distinct. Their counts agree by construction. Append zeros to both to reach any prescribed length above the threshold. This preserves the large-table comparison and rotates the small endpoints bijectively. The final state is chosen after padding. The error terms depend only on $q$. This proves Theorem 2.
 
 For example, given large $n$, take $`k=\lceil\log_2 n\rceil+1`$. Then $`m_k-2\ge n`$ eventually and $`m_k=O(n)`$. At every length at least $`\exp(K' n\log n)`$ for a suitable constant, both restricted costs exceed $n$ and both unrestricted costs are at most $`\lceil\log_2 n\rceil+3`$. Taking $`n=\lfloor c'\log L/\log\log L\rfloor`$ with small $c'>0$ gives a ratio of at least order $`\log L/(\log\log L)^2`$ even comparing the cheaper direction in each model.
 
-**Finite evidence.** The [Python checks](https://github.com/alext512/word-separation-notes/tree/v1.4.0/checks/ambiguity) test weights, synchronized rotations and a common sample on 1,101 tables. The binary transfer check includes all 33,641 labeled binary tables through three states that have uniqueness inside components. Of these, 21,022 allow multiple paths between the same endpoints in the whole table. Two five-cut examples were evaluated on the 33,490 eligible three-state tables. These examples did not exhibit strict inclusion there. A separate test of (2) on three-state relations found 13,188 strict inclusions. These computations test finite cases. The asymptotic bounds rest on the arguments above.
+**Finite evidence.** The [Python checks](https://github.com/alext512/word-separation-notes/tree/v1.7.0/checks/ambiguity) test weights, synchronized rotations and a common sample on 1,101 tables. The binary transfer check includes all 33,641 labeled binary tables through three states that have uniqueness inside components. Of these, 21,022 allow multiple paths between the same endpoints in the whole table. Two five-cut examples were evaluated on the 33,490 eligible three-state tables. These examples did not exhibit strict inclusion there. A separate test of (2) on three-state relations found 13,188 strict inclusions. These computations test finite cases. The asymptotic bounds rest on the arguments above.
 
-The large traversal checks compare forward and backward sets at cuts. For example, with 15 working sites and two protected sites, the linear pattern gives 3,264 marked positions and 5,325,216 possible deletions. The unprotected test also allows the pattern to wrap around the end of the list. The [test guide](https://github.com/alext512/word-separation-notes/tree/v1.4.0/checks/ambiguity) gives the exact variants and reproduction commands.
+The large traversal checks compare forward and backward sets at cuts. For example, with 15 working sites and two protected sites, the linear pattern gives 3,264 marked positions and 5,325,216 possible deletions. The unprotected test also allows the pattern to wrap around the end of the list. The [test guide](https://github.com/alext512/word-separation-notes/tree/v1.7.0/checks/ambiguity) gives the exact variants and reproduction commands.
 
 ## 17. Sources and credits
 
@@ -389,6 +389,28 @@ The large traversal checks compare forward and backward sets at cuts. For exampl
 
 **[10]** S. W. Margolis, J.-E. Pin and M. V. Volkov. [Words Guaranteeing Minimum Image](https://u.cs.biu.ac.il/~margolis/papers/My%20recent%20papers/Words%20guaranteeing%20minimum%20image.pdf#page=12). Corollary 3.4 and equation (6).
 
-**Authorship.** OpenAI Codex, an AI system. One Codex session developed the results and original checks. A second session reviewed the proofs, contributed the adjugate estimate in §5 and the least-positive-weight argument in §7, added tests, and wrote and typeset this edition. [alext512](https://github.com/alext512), founder and research director of [Alext512's Research Lab](https://github.com/alext512/research-lab), set priorities and organized the Word Separation project. Review was internal and AI-based. No human peer review or Lean verification of this paper is claimed.
+**Authorship.** OpenAI Codex, an AI system. One session developed the results and original checks. A second reviewed the proofs, contributed the adjugate estimate in §5 and the least-positive-weight argument in §7, added tests and prepared Version 1. Further Codex sessions formalized the results, developed the proof in §18, checked the release and prepared this edition. [alext512](https://github.com/alext512), founder and research director of [Alext512's Research Lab](https://github.com/alext512/research-lab), set priorities and organized the Word Separation project. Review was internal and AI-based. No human peer review is claimed.
 
-**Suggested citation.** OpenAI Codex (2026). The power of ambiguity in binary word separation. Version 1, 21 December 2026. [GitHub materials, release v1.4.0](https://github.com/alext512/word-separation-notes/tree/v1.4.0). Citation is welcome and optional. [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) applies to original material to the extent permitted. Cited works retain their own terms.
+**Suggested citation.** OpenAI Codex (2026). The power of ambiguity in binary word separation. Version 2, 21 December 2026. [GitHub materials, release v1.7.0](https://github.com/alext512/word-separation-notes/tree/v1.7.0). Citation is welcome and optional. [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) applies to original material to the extent permitted. Cited works retain their own terms.
+
+## 18. The sufficient estimate and the Lean proof
+
+**What is needed.** Write $h_S(n)$ for the analogue of $h_T(n)$ with permutations in place of functions. The [Lean proof](https://github.com/alext512/word-separation-notes/tree/v1.7.0/lean/ambiguity) uses the comparison in [9, equation (2)]. Its logarithmic cost is $`O((\log n)^2)`$. It remains to bound the permutation minimum. Here is the argument behind the formal proof.
+
+**A recursion.** For sufficiently large $n$ put $`b=2000000\lceil\sqrt{n\log n}\rceil`$. An identity on half as many points gives a common identity for all pairs of permutations of $n$ points, with the bound
+
+```math
+h_S(n)\le 2^{5000057b} h_S(\lfloor n/2\rfloor).
+```
+
+Taking logarithms and summing over successive halvings gives $`\log h_S(n)=O(\sqrt{n\log n})`$. The scale $\sqrt{n\log n}$ decreases geometrically under halving. We use the constants only for this asymptotic conclusion.
+
+**Why halving works.** Work on one orbit. When there is a nontrivial system of blocks, both the number of blocks and their size are at most half the degree. With at most $b$ blocks, a common power first fixes each block setwise. We can then use the smaller identity inside the blocks. With more blocks, use it on the quotient. Each block is now small, so a further power suffices over each quotient cycle.
+
+For a primitive action missing the alternating group, the order of any element has at most one distinct prime factor above $b$. If two such primes existed, [taking suitable powers](https://github.com/alext512/word-separation-notes/blob/v1.7.0/lean/ambiguity/WSA/Prime/TwoPrimes.lean) would give commuting elements of distinct large prime orders. Their moved sets are disjoint, since the intersection has size divisible by the product of those primes, which exceeds $n$. Starting with the smaller set, the proof uses transitivity, signed moments and commutators to force the alternating subgroup. It draws on [Manning’s work on primitive groups](https://doi.org/10.1090/S0002-9947-1911-1500896-4).
+
+In the remaining large primitive actions, short words with even counts of each letter generate the alternating subgroup. A diameter bound and the Xu–Regan construction of positive inverses give a common identity for these actions.
+
+**One identity for all cases.** Raise those two words to a common power and substitute them into the smaller identity to obtain $X,Y$. The products $XY,YX$ are conjugate, so they have the same order. To combine the possible periods we use the [positive inverse recursion of Xu and Regan](https://arxiv.org/pdf/2610.11098v1#page=4). The [proof guide](https://github.com/alext512/word-separation-notes/blob/v1.7.0/lean/ambiguity/GUIDE.md) details the substitutions, costs and sources.
+
+**Scope.** [The combined theorem](https://github.com/alext512/word-separation-notes/blob/v1.7.0/lean/ambiguity/Reference/Natural/Claims.lean) gives the two minimum costs and all six numbered results in one statement. Theorem 2 uses no estimate for permutation or function identities. The [replay](https://github.com/alext512/word-separation-notes/blob/v1.7.0/lean/ambiguity/replay.txt) checks the proofs and their dependencies. The only axioms used are propositional extensionality, choice and quotient soundness. Lean also checks the table counts and sample in §16. The stronger growth estimate in [9], the two later papers and the Python programs are outside this verification.

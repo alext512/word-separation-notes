@@ -1,6 +1,6 @@
 # Finite checks for The power of ambiguity in binary word separation
 
-[Version 1, PDF](../../The-power-of-ambiguity-in-binary-word-separation.pdf) · [Editable source](../../The-power-of-ambiguity-in-binary-word-separation.md) · [Recorded output](expected.txt) · [Release v1.4.0](https://github.com/alext512/word-separation-notes/releases/tag/v1.4.0)
+[Version 2, PDF](../../The-power-of-ambiguity-in-binary-word-separation.pdf) · [Editable source](../../The-power-of-ambiguity-in-binary-word-separation.md) · [Recorded output](expected.txt) · [Release v1.7.0](https://github.com/alext512/word-separation-notes/releases/tag/v1.7.0) · [Lean proof](../../lean/ambiguity/README.md)
 
 These programs test the component arguments, the common word and the binary instructions. They use the Python standard library. Run from the repository root with Python 3.11 and assertions enabled. Use the same interpreter for every command. There are no downloads or input files.
 
@@ -26,6 +26,6 @@ Each program must exit successfully. Compare its output with the corresponding s
 | [protected.py](protected.py) | The linear pattern on 14 and 15 working sites with two protected sites. Checks the traversal from working site 0 before the outer exchanges and all cut deletions, including the protected endpoints. The printed hashes are of the binary instruction strings as ASCII. |
 | [cuts.py](cuts.py) | §§10–16. Compiles concatenations into a list of instructions with exact symbol counts. Checks a 14-state example and a protected 17-state example with five selected cuts on all 33,490 eligible three-state competitors. For the 12,502 with global uniqueness it also checks the partition and permutation step when the return is nonzero. A 19-state six-cut example tests even parity on the constructed machine alone. |
 
-The five-cut examples do not give strict inclusion on the three-state competitors. The separate relation test exercises strict cases. A finite enumeration cannot establish the asymptotic bounds or the external [Xu–Regan estimate](https://arxiv.org/pdf/2612.21244v1#page=2) used in Theorem 1. These checks are independent of any Lean installation. There is no Lean proof of this paper in the release.
+The five-cut examples do not give strict inclusion on the three-state competitors. The separate relation test exercises strict cases. These six programs and their recorded output are unchanged from [Version 1](https://github.com/alext512/word-separation-notes/releases/tag/v1.4.0). The finite enumerations can run without Lean. The asymptotic results have a separate [proof and dependency record](../../lean/ambiguity/GUIDE.md).
 
 OpenAI Codex developed the tests across the research and internal review sessions. Original code is covered by the repository’s [CC0 dedication](../../LICENSE).
