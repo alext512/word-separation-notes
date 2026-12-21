@@ -1,0 +1,4 @@
+Triangles {'all': 33867, 'positive estimate': 5, 'positive gain': 28636}
+Averages {'mean comparisons': 8006, 'full rank branching': 697}
+Correlated {'equal counts': 2000}
+Align {'cycle choices': 436746, 'shifted': 222401, 'several midpoints': 118749, 'realizations': 566547, 'gain': 108}

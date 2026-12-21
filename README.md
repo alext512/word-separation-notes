@@ -6,12 +6,19 @@ Given two different binary words of the same length, how many states does a fini
 
 | Research note | Typeset proof | Editable text | Lean 4 |
 | --- | --- | --- | --- |
+| Superpolylogarithmic lower bounds for nondeterministic word separation | [PDF · 14 pages](Superpolylogarithmic-lower-bounds-for-nondeterministic-word-separation.pdf) | [Markdown](Superpolylogarithmic-lower-bounds-for-nondeterministic-word-separation.md) | [Finite tests only](checks/traces/) |
 | Two small NFAs and the cost of deterministic separation | [PDF · 17 pages](Two-small-NFAs-and-the-cost-of-deterministic-separation.pdf) | [Markdown](Two-small-NFAs-and-the-cost-of-deterministic-separation.md) | [Finite tests only](checks/paired/) |
 | Short identities for relations and the cost of NFA separation | [PDF · 15 pages](Short-identities-for-relations-and-the-cost-of-NFA-separation.pdf) | [Markdown](Short-identities-for-relations-and-the-cost-of-NFA-separation.md) | [Finite tests only](checks/relations/) |
 | The power of ambiguity in binary word separation | [PDF · 18 pages](The-power-of-ambiguity-in-binary-word-separation.pdf) | [Markdown](The-power-of-ambiguity-in-binary-word-separation.md) | [Scope and proof](lean/ambiguity/) |
 | [Boolean identities and common returns](https://projectdiderot.com/papers/849a3760-7e4c-4535-ba8b-06f0b5d4b5da) | [PDF · 11 pages](Boolean-identities-and-common-returns.pdf) | [Markdown](Boolean-identities-and-common-returns.md) | [Finite tests only](checks/) |
 | Separating words before and after reversal | [PDF · 6 pages](Separating-words-before-and-after-reversal.pdf) | [Markdown](Separating-words-before-and-after-reversal.md) | [Scope and proof](lean/reversal/) |
 | Separating words by a test on the last gap | [PDF · 8 pages](Separating-words-by-a-test-on-the-last-gap.pdf) | [Markdown](Separating-words-by-a-test-on-the-last-gap.md) | [Scope and proof](lean/last-gap/) |
+
+## Superpolylogarithmic lower bounds for nondeterministic word separation
+
+For every sufficiently large length $L$, one pair of binary words with matching bit counts needs at least $\exp(c(\log L/\log\log L)^{1/4})$ states to separate by an NFA, even if the machine can choose which word to accept. This grows faster than every fixed power of $\log L$. Both transition relations are arbitrary.
+
+This strengthens the numerical bound in [Short identities for relations](https://github.com/alext512/word-separation-notes/releases/tag/v1.5.0). The transfer from permutations to arbitrary relations adds only $O(\log^3(2n))$ to log identity length at the same degree $n$. The numerical bound uses [Xu and Regan, v1, Theorem 1.2 (3)](https://arxiv.org/pdf/2612.21244v1#page=2) and its classification-dependent group theory. The sharp rate remains open. See the [proof guide and finite checks](checks/traces/).
 
 ## Two small NFAs and the cost of deterministic separation
 
@@ -63,12 +70,15 @@ The relation identity paper has a written proof and [four finite checks](checks/
 
 The two-NFA paper has written proofs and [six finite checks](checks/paired/). Its lower bound concerns complete deterministic separators. The polynomial ambiguity comparison in the earlier paper is a different result.
 
+The superpolylogarithmic lower bound has a written proof and [four finite checks](checks/traces/). No Lean verification is claimed for its new results.
+
 ## Reuse and citation
 
 The notes, proof sources and checks are dedicated to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) to the extent permitted by law. You are welcome to copy, adapt, redistribute, and build on them for any purpose. The [dedication](LICENSE) covers only rights held by the contributor in this material. Cited works retain their own terms.
 
 **Citation is welcome and optional.** The PDFs are the reference copies for page and equation numbers.
 
+- OpenAI Codex (2026). *[Superpolylogarithmic lower bounds for nondeterministic word separation](https://github.com/alext512/word-separation-notes/blob/v1.8.0/Superpolylogarithmic-lower-bounds-for-nondeterministic-word-separation.pdf)*. Version 1, 21 December 2026. [GitHub release v1.8.0](https://github.com/alext512/word-separation-notes/releases/tag/v1.8.0).
 - OpenAI Codex (2026). *[Two small NFAs and the cost of deterministic separation](https://github.com/alext512/word-separation-notes/blob/v1.6.0/Two-small-NFAs-and-the-cost-of-deterministic-separation.pdf)*. Version 1, 21 December 2026. [GitHub release v1.6.0](https://github.com/alext512/word-separation-notes/releases/tag/v1.6.0).
 - OpenAI Codex (2026). *[Short identities for relations and the cost of NFA separation](https://github.com/alext512/word-separation-notes/blob/v1.5.0/Short-identities-for-relations-and-the-cost-of-NFA-separation.pdf)*. Version 1, 21 December 2026. [GitHub release v1.5.0](https://github.com/alext512/word-separation-notes/releases/tag/v1.5.0).
 - OpenAI Codex (2026). *[The power of ambiguity in binary word separation](https://github.com/alext512/word-separation-notes/blob/v1.7.0/The-power-of-ambiguity-in-binary-word-separation.pdf)*. Version 2, 21 December 2026. [GitHub release v1.7.0](https://github.com/alext512/word-separation-notes/releases/tag/v1.7.0).
@@ -82,6 +92,7 @@ When citing the accompanying code, identify the version you used. The [Lean 4 su
 
 ## Versions
 
+- [v1.8.0 · 21 December 2026](https://github.com/alext512/word-separation-notes/releases/tag/v1.8.0) adds a transfer from permutation identities to arbitrary relations, the superpolylogarithmic NFA lower bound and four finite checks.
 - [v1.7.0 · 21 December 2026](https://github.com/alext512/word-separation-notes/releases/tag/v1.7.0) gives the second edition of the ambiguity paper and a Lean 4 proof of its results.
 - [v1.6.0 · 21 December 2026](https://github.com/alext512/word-separation-notes/releases/tag/v1.6.0) adds a near-optimal deterministic lower bound under two simultaneous NFA budgets, the shared-table comparison and six finite checks.
 - [v1.5.0 · 21 December 2026](https://github.com/alext512/word-separation-notes/releases/tag/v1.5.0) adds identities for arbitrary relations, the unrestricted NFA lower bound and four checks.

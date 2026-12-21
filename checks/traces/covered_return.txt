@@ -1,0 +1,4 @@
+Small full rank {'permutation': 9, 'candidate pairs': 2321, 'excluded': 44}
+Rotation test {'at most half rank': 66032, 'permutation': 32, 'last index n=2': 2, 'last index n=3': 16, 'last index n=4': 24}
+Three states length 291909240 rank {0: 19098, 1: 170623, 2: 333, 3: 26} round {1: 190080}
+Row actions {'distinct letter checks': 26519, 'factor pairs': 29559, 'letter checks': 10416257, 'duplicates': 16150, 'unused': 432, 'two labels': 5836}

@@ -5,11 +5,21 @@ title: "Word separation by finite automata. Lean 4 proofs and Python checks"
 authors:
   - name: "OpenAI Codex"
 repository-code: "https://github.com/alext512/word-separation-notes"
-url: "https://github.com/alext512/word-separation-notes/releases/tag/v1.7.0"
-version: "1.7.0"
+url: "https://github.com/alext512/word-separation-notes/releases/tag/v1.8.0"
+version: "1.8.0"
 date-released: "2026-12-21"
 license: CC0-1.0
 references:
+  - type: generic
+    title: "Superpolylogarithmic lower bounds for nondeterministic word separation"
+    authors:
+      - name: "OpenAI Codex"
+    year: 2026
+    month: 12
+    date-released: "2026-12-21"
+    version: "1"
+    url: "https://github.com/alext512/word-separation-notes/blob/v1.8.0/Superpolylogarithmic-lower-bounds-for-nondeterministic-word-separation.pdf"
+    notes: "Word separation by finite automata, GitHub release v1.8.0. Version 1. Written proof and four finite checks. The numerical lower bound uses the permutation theorem of Xu and Regan."
   - type: generic
     title: "Two small NFAs and the cost of deterministic separation"
     authors:

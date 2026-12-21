@@ -1,0 +1,4 @@
+Shortcut margin 643/102000 retained fraction at least 12498742499999/12500000000000
+States 1 tables 4 with common walks 1
+States 2 tables 256 with common walks 31
+States 3 tables 262144 with common walks 23113

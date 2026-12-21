@@ -1,0 +1,6 @@
+Omission, merging and noninjective examples passed
+Reset witnesses 2382 minimum hit 2 /384
+All pairs on three points {'some protected': 187183, 'protected visits off support': 59361, 'twice off support': 26151, 'collapsed first': 143407, 'collapsed second': 20850, 'cycle comparisons': 23113, 'strict': 6870}
+Sample 3 900 {'nonempty': 644, 'base adds': 20, 'all eligible': 160, 'witness points': 2670, 'projections': 3106, 'spare labels': 181, 'merged labels': 0, 'proper restrictions': 1684, 'proper covers': 1215, 'missing': 922, 'base insufficient': 16, 'lost by omission': 14}
+Sample 4 750 {'nonempty': 609, 'base adds': 42, 'all eligible': 192, 'witness points': 3692, 'projections': 4653, 'spare labels': 406, 'merged labels': 0, 'proper restrictions': 2365, 'proper covers': 950, 'missing': 1012, 'lost by omission': 27, 'base insufficient': 70}
+Sample 5 550 {'nonempty': 497, 'base adds': 42, 'all eligible': 203, 'witness points': 4155, 'projections': 6089, 'spare labels': 562, 'merged labels': 0, 'proper restrictions': 2681, 'proper covers': 654, 'missing': 670, 'lost by omission': 12, 'base insufficient': 93}
