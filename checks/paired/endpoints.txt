@@ -1,0 +1,9 @@
+q=17..256. Both singleton trajectories and first admissible representative of each residue passed. 32760 residue checks.
+q 54 designated circular cuts 8926351340300642 half 9007199254740992
+q 55 designated circular cuts 18081551447484074 half 18014398509481984
+q 60 designated circular cuts 613865399035937018 half 576460752303423488
+Verified six margins, using the linear certificate at 60. Longer lengths follow by extending good prefixes.
+Scope: the cut test certifies the exact-budget step. It gives no numerical length threshold.
+Masks 00001 10000 agree for nonzero slopes mod 2,3,5. Removed 3 common bits.
+Affine pair and initial value checks 2116
+Layer assignments 264 codes 752 conjugates 2928 with two fixed padding points.

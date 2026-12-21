@@ -1,0 +1,8 @@
+wait 17 3 879 eraser 115742 18 75eeb0f23bc3c904a2b305f5f36afb01b97cd97bbb381149cc9f72ec2f21fcd8
+binary 17 nodes 4830 return [0] stats {1: 549, 'outside K': 0, 'unpowered unequal': 0, 2: 144, 3: 36}
+wait 18 5 5688 eraser 208997 21 1df26efe2af7938512506195b193b2a128974007c51f3dc8bc1e8a76fdf5b232
+binary 18 nodes 6408 return [0] stats {1: 549, 'outside K': 0, 'unpowered unequal': 0, 2: 144, 3: 36}
+affine wait tables {'raw fails': 55, 'trials': 585, 'nonconstant': 230, 'points': 153972}
+group lattice 3 6 2 {'steps': 6, 'not normal in previous': 0, 'height': 2}
+group lattice 4 30 2 {'steps': 12, 'not normal in previous': 0, 'height': 3}
+group lattice 5 156 20 {'steps': 204, 'not normal in previous': 36, 'height': 3}

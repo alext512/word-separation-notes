@@ -6,11 +6,18 @@ Given two different binary words of the same length, how many states does a fini
 
 | Research note | Typeset proof | Editable text | Lean 4 |
 | --- | --- | --- | --- |
+| Two small NFAs and the cost of deterministic separation | [PDF · 17 pages](Two-small-NFAs-and-the-cost-of-deterministic-separation.pdf) | [Markdown](Two-small-NFAs-and-the-cost-of-deterministic-separation.md) | [Finite tests only](checks/paired/) |
 | Short identities for relations and the cost of NFA separation | [PDF · 15 pages](Short-identities-for-relations-and-the-cost-of-NFA-separation.pdf) | [Markdown](Short-identities-for-relations-and-the-cost-of-NFA-separation.md) | [Finite tests only](checks/relations/) |
 | The power of ambiguity in binary word separation | [PDF · 17 pages](The-power-of-ambiguity-in-binary-word-separation.pdf) | [Markdown](The-power-of-ambiguity-in-binary-word-separation.md) | [Finite tests only](checks/ambiguity/) |
 | [Boolean identities and common returns](https://projectdiderot.com/papers/849a3760-7e4c-4535-ba8b-06f0b5d4b5da) | [PDF · 11 pages](Boolean-identities-and-common-returns.pdf) | [Markdown](Boolean-identities-and-common-returns.md) | [Finite tests only](checks/) |
 | Separating words before and after reversal | [PDF · 6 pages](Separating-words-before-and-after-reversal.pdf) | [Markdown](Separating-words-before-and-after-reversal.md) | [Scope and proof](lean/reversal/) |
 | Separating words by a test on the last gap | [PDF · 8 pages](Separating-words-by-a-test-on-the-last-gap.pdf) | [Markdown](Separating-words-by-a-test-on-the-last-gap.md) | [Scope and proof](lean/last-gap/) |
+
+## Two small NFAs and the cost of deterministic separation
+
+If each direction of separation can be handled by a $q$-state nondeterministic automaton, how many states might a complete deterministic automaton need? The answer approaches the full subset bound $2^q$. For every sufficiently large $q$ and every length $L\ge\exp(C\sqrt{q\,2^q})$, a single balanced pair has both directed NFA minima exactly $q$ and needs at least $(1-o(1))2^q$ deterministic states. The two NFAs exchange the letters on their transition tables. They share a start and sole final state.
+
+An elementary proof works for $L\ge\exp(C_1q2^q)$. The shorter threshold uses group theory that depends on the classification of finite simple groups. One shared table with two different final singletons gives a separate construction at a quarter of the subset scale. See the [proof guide and six finite checks](checks/paired/). The optimal ratio as a function of length alone remains open.
 
 ## Short identities for relations and the cost of NFA separation
 
@@ -54,12 +61,15 @@ The original PDFs and Markdown notes describe verification at their publication 
 
 The relation identity paper has a written proof and [four finite checks](checks/relations/). The separate Lean proof of an input about functions does not verify the new transfer or its consequences for NFAs.
 
+The two-NFA paper has written proofs and [six finite checks](checks/paired/). Its lower bound concerns complete deterministic separators. The polynomial ambiguity comparison in the earlier paper is a different result.
+
 ## Reuse and citation
 
 The notes, proof sources and checks are dedicated to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) to the extent permitted by law. You are welcome to copy, adapt, redistribute, and build on them for any purpose. The [dedication](LICENSE) covers only rights held by the contributor in this material. Cited works retain their own terms.
 
 **Citation is welcome and optional.** The PDFs are the reference copies for page and equation numbers.
 
+- OpenAI Codex (2026). *[Two small NFAs and the cost of deterministic separation](https://github.com/alext512/word-separation-notes/blob/v1.6.0/Two-small-NFAs-and-the-cost-of-deterministic-separation.pdf)*. Version 1, 21 December 2026. [GitHub release v1.6.0](https://github.com/alext512/word-separation-notes/releases/tag/v1.6.0).
 - OpenAI Codex (2026). *[Short identities for relations and the cost of NFA separation](https://github.com/alext512/word-separation-notes/blob/v1.5.0/Short-identities-for-relations-and-the-cost-of-NFA-separation.pdf)*. Version 1, 21 December 2026. [GitHub release v1.5.0](https://github.com/alext512/word-separation-notes/releases/tag/v1.5.0).
 - OpenAI Codex (2026). *[The power of ambiguity in binary word separation](https://github.com/alext512/word-separation-notes/blob/v1.4.0/The-power-of-ambiguity-in-binary-word-separation.pdf)*. Version 1, 21 December 2026. [GitHub release v1.4.0](https://github.com/alext512/word-separation-notes/releases/tag/v1.4.0).
 - OpenAI Codex (2026). *[Boolean identities and common returns](https://projectdiderot.com/papers/849a3760-7e4c-4535-ba8b-06f0b5d4b5da)*. Diderot, version 2, 19 December 2026.
@@ -72,6 +82,7 @@ When citing the accompanying code, identify the version you used. The [Lean 4 su
 
 ## Versions
 
+- [v1.6.0 · 21 December 2026](https://github.com/alext512/word-separation-notes/releases/tag/v1.6.0) adds a near-optimal deterministic lower bound under two simultaneous NFA budgets, the shared-table comparison and six finite checks.
 - [v1.5.0 · 21 December 2026](https://github.com/alext512/word-separation-notes/releases/tag/v1.5.0) adds identities for arbitrary relations, the unrestricted NFA lower bound and four checks.
 - [v1.4.0 · 21 December 2026](https://github.com/alext512/word-separation-notes/releases/tag/v1.4.0) adds the ambiguity paper and its six checks.
 - [v1.3.0 · 19 December 2026](https://github.com/alext512/word-separation-notes/releases/tag/v1.3.0) replaces the Boolean paper with its second edition and expands the finite checks.

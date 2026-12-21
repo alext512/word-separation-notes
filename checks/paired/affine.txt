@@ -1,0 +1,2 @@
+records {'prefixes': 1528, 'intersect once': 11596, 'max depth': 1, 'duplicates': 1220, 'labels': 26112}
+nested 15233 1360639 735 physical lengths [52314, 108972, 54606, 958458, 1171979] length 94733047840841 ones 73701243179640 {'old unequal': 36, 'tests': 150}

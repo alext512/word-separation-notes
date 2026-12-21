@@ -1,0 +1,5 @@
+Toy lengths 29884 24421 127207 1360639 ones 356529
+sha256 a9d393c1fc9c93a3f4ff3b0b560ff9d91e75c45e8d504c31a663fb394d614dc3 376805e2c3b8fd37f077b29b6945ca8327052387c4cb931b8da6438ca9f450ad
+Three-state checks [(('first j', 1), 5715), (('first j', 2), 738), (('first j', 3), 108), (('moved inner', 2), 66), (('moved inner', 3), 30), (('moved outer', 3), 24), (('rank', 1, 1), 549), (('rank', 2, 2), 144), (('rank', 3, 3), 36)]
+14 working, 1277 cuts, 814726 pairs, 2831446 bits, e550bf311903ab846ace8eec9e041965db21869e62c59e9bebf7c1a0e91b636d
+15 working, 3264 cuts, 5325216 pairs, 5872111 bits, 356d47ef470293c3789632d52e1fbeb4a75b80c96ed004a62f0fb7735d290ecb
