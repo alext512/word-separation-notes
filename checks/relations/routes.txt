@@ -1,0 +1,6 @@
+rectangle and route tests {'exhaustive': 262404, 'nontrivial': 10298, 'max special': 3, 'sample': 1632, 'forced stages': 45}
+cover compression {'recovered': 6884, 'shortened': 1721, 'proper compression': 1710, 'empty': 179}
+stopping {'targets': 413343, 'needs tolerance': 176403, 'tables': 19683} max additive gap 0.0298507 at ((1, 1, 1, 1, 2, 1, 1, 1, 3), 4, 1)
+level sums {'positive gain': 103214, 'lost and gained': 1314, 'rows': 173628}
+fresh proposals {'multiple': 74605, 'stale': 45245, 'scored starts': 81841, 'trials': 46875, 'failed fresh': 42544}
+cut simulation {'closed': 354, 'multivalued': 292, 'only exceptional': 93, 'full rows': 58048, 'rejected rows': 446}

@@ -1,0 +1,2 @@
+all continuations {'instances': 350, 'branching prefix': 316, 'branching row': 320, 'multiple witnesses': 270, 'invisible': 182, 'words': 22050}
+four bad visits per path (2, 1) 3

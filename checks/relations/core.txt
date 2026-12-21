@@ -1,0 +1,6 @@
+induced order {'gains': 18013, 'lost and gained': 4220, 'summands': 78110, 'double-sided': 7140, 'asymmetric': 3785}
+several branches {'multiple branches': 24379, 'simultaneous': 8024, 'score': 132621, 'trials': 16000}
+three recorded points {'reconstructed': 401408, 'unguarded failures': 564712, 'unguarded but always recoverable': 30144, 'first section admits B-B': 33792, 'needs 1': 91336, 'needs 2': 42580, 'needs 0': 54536}
+omission examples {1: ((0, 0, 1), (2, 0, 0), 4, 2), 2: ((0, 0, 2), (0, 1, 0), 4, 1), 0: ((2, 0, 0), (0, 2, 0), 1, 2)}
+two ends {'cases': 683656, 'both needed': 649250, 'tight': 110390} restricted 23
+independent section law {'one section failures': 48238, 'two section failures': 7894, 'trials': 79520}

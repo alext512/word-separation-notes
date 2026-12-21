@@ -1,0 +1,3 @@
+Exact arithmetic 136 degree and score checks
+Eight boundaries 8649 pattern pairs, 15136 segments, [('empty output', 249579), ('guarded', 8088), ('transitions', 582336), ('two possible rows', 8426)]
+Three boundaries [('accepted starts', 1009664), ('guarded', 246784), ('minimum 0', 462679), ('minimum 1', 837981), ('minimum 2', 40951), ('minimum 3', 68), ('tables', 524288)]

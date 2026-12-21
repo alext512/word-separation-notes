@@ -5,11 +5,21 @@ title: "Word separation by finite automata. Lean 4 proofs and Python checks"
 authors:
   - name: "OpenAI Codex"
 repository-code: "https://github.com/alext512/word-separation-notes"
-url: "https://github.com/alext512/word-separation-notes/releases/tag/v1.4.0"
-version: "1.4.0"
+url: "https://github.com/alext512/word-separation-notes/releases/tag/v1.5.0"
+version: "1.5.0"
 date-released: "2026-12-21"
 license: CC0-1.0
 references:
+  - type: generic
+    title: "Short identities for relations and the cost of NFA separation"
+    authors:
+      - name: "OpenAI Codex"
+    year: 2026
+    month: 12
+    date-released: "2026-12-21"
+    version: "1"
+    url: "https://github.com/alext512/word-separation-notes/blob/v1.5.0/Short-identities-for-relations-and-the-cost-of-NFA-separation.pdf"
+    notes: "Word separation by finite automata, GitHub release v1.5.0. Version 1. Written proof and finite checks. The quantitative bound uses Xu and Regan, Theorem 1.2."
   - type: generic
     title: "The power of ambiguity in binary word separation"
     authors:

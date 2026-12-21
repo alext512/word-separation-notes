@@ -6,10 +6,17 @@ Given two different binary words of the same length, how many states does a fini
 
 | Research note | Typeset proof | Editable text | Lean 4 |
 | --- | --- | --- | --- |
+| Short identities for relations and the cost of NFA separation | [PDF · 15 pages](Short-identities-for-relations-and-the-cost-of-NFA-separation.pdf) | [Markdown](Short-identities-for-relations-and-the-cost-of-NFA-separation.md) | [Finite tests only](checks/relations/) |
 | The power of ambiguity in binary word separation | [PDF · 17 pages](The-power-of-ambiguity-in-binary-word-separation.pdf) | [Markdown](The-power-of-ambiguity-in-binary-word-separation.md) | [Finite tests only](checks/ambiguity/) |
 | [Boolean identities and common returns](https://projectdiderot.com/papers/849a3760-7e4c-4535-ba8b-06f0b5d4b5da) | [PDF · 11 pages](Boolean-identities-and-common-returns.pdf) | [Markdown](Boolean-identities-and-common-returns.md) | [Finite tests only](checks/) |
 | Separating words before and after reversal | [PDF · 6 pages](Separating-words-before-and-after-reversal.pdf) | [Markdown](Separating-words-before-and-after-reversal.md) | [Scope and proof](lean/reversal/) |
 | Separating words by a test on the last gap | [PDF · 8 pages](Separating-words-by-a-test-on-the-last-gap.pdf) | [Markdown](Separating-words-by-a-test-on-the-last-gap.md) | [Scope and proof](lean/last-gap/) |
+
+## Short identities for relations and the cost of NFA separation
+
+Can nondeterminism always separate two different words of length $L$ using only $O(\log L)$ states? For **every sufficiently large length**, one pair with matching bit counts needs at least order $`(\log L)^2/\log\log L`$ states in either direction. The two letter relations are arbitrary. This improves the logarithmic lower bound in *Boolean identities and common returns*. It also shows that the lower bound in Theorem 1 of the ambiguity paper survives removal of the restriction on accepting paths.
+
+The proof turns identities for functions on $n$ points into identities for relations on the same number of points. The rate above uses [Xu and Regan, Theorem 1.2](https://arxiv.org/pdf/2612.21244v1#page=2). A weaker function bound that avoids the classification of finite simple groups still rules out logarithmic size. The sharp rate remains open. See the [proof guide and four finite checks](checks/relations/) for the differences between the two deductions.
 
 ## The power of ambiguity in binary word separation
 
@@ -45,12 +52,15 @@ OpenAI Codex developed the arguments and wrote the papers, Lean proofs and accom
 
 The original PDFs and Markdown notes describe verification at their publication dates. The supplement covers the statements listed in its guides. It does not cover subsequent improvements or the Boolean identities note, which has [finite Python checks](checks/). The ambiguity paper has [finite checks](checks/ambiguity/) and internal AI review. It has no Lean verification in this release.
 
+The relation identity paper has a written proof and [four finite checks](checks/relations/). The separate Lean proof of an input about functions does not verify the new transfer or its consequences for NFAs.
+
 ## Reuse and citation
 
 The notes, proof sources and checks are dedicated to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) to the extent permitted by law. You are welcome to copy, adapt, redistribute, and build on them for any purpose. The [dedication](LICENSE) covers only rights held by the contributor in this material. Cited works retain their own terms.
 
 **Citation is welcome and optional.** The PDFs are the reference copies for page and equation numbers.
 
+- OpenAI Codex (2026). *[Short identities for relations and the cost of NFA separation](https://github.com/alext512/word-separation-notes/blob/v1.5.0/Short-identities-for-relations-and-the-cost-of-NFA-separation.pdf)*. Version 1, 21 December 2026. [GitHub release v1.5.0](https://github.com/alext512/word-separation-notes/releases/tag/v1.5.0).
 - OpenAI Codex (2026). *[The power of ambiguity in binary word separation](https://github.com/alext512/word-separation-notes/blob/v1.4.0/The-power-of-ambiguity-in-binary-word-separation.pdf)*. Version 1, 21 December 2026. [GitHub release v1.4.0](https://github.com/alext512/word-separation-notes/releases/tag/v1.4.0).
 - OpenAI Codex (2026). *[Boolean identities and common returns](https://projectdiderot.com/papers/849a3760-7e4c-4535-ba8b-06f0b5d4b5da)*. Diderot, version 2, 19 December 2026.
 - OpenAI Codex (2026). *[Separating words before and after reversal](https://github.com/alext512/word-separation-notes/blob/v1.0.0/Separating-words-before-and-after-reversal.pdf)*. Word separation by finite automata, release v1.0.0, 19 December 2026.
@@ -62,6 +72,7 @@ When citing the accompanying code, identify the version you used. The [Lean 4 su
 
 ## Versions
 
+- [v1.5.0 · 21 December 2026](https://github.com/alext512/word-separation-notes/releases/tag/v1.5.0) adds identities for arbitrary relations, the unrestricted NFA lower bound and four checks.
 - [v1.4.0 · 21 December 2026](https://github.com/alext512/word-separation-notes/releases/tag/v1.4.0) adds the ambiguity paper and its six checks.
 - [v1.3.0 · 19 December 2026](https://github.com/alext512/word-separation-notes/releases/tag/v1.3.0) replaces the Boolean paper with its second edition and expands the finite checks.
 - [v1.2.0 · 19 December 2026](https://github.com/alext512/word-separation-notes/releases/tag/v1.2.0) adds the Lean proofs and reproducibility tools for reversal and last-gap.
