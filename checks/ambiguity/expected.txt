@@ -1,0 +1,50 @@
+== relations.py ==
+degree 1 eligible 3 strict inclusions 0 distinct blocks 0
+degree 2 eligible 117 strict inclusions 10 distinct blocks 10
+degree 3 eligible 54027 strict inclusions 13188 distinct blocks 13188
+== variation.py ==
+Pairwise only 3072 checks, 8 absent residues
+(1,) [('complete', 1), ('incomplete', 1)]
+(1, 1) [('complete', 1)]
+(2,) [('complete', 6), ('incomplete', 5)]
+(1, 1, 1) [('complete', 2)]
+(1, 2) [('complete', 16), ('incomplete', 4)]
+(3,) [('complete', 48), ('incomplete', 46)]
+(1, 1, 1, 1) [('complete', 6)]
+(1, 1, 2) [('complete', 60), ('incomplete', 8)]
+(2, 2) [('complete', 348), ('incomplete', 208)]
+(1, 3) [('complete', 204), ('incomplete', 99)]
+reverse choices at (2, 1, 1, 1, 1)
+reverse choices at (2, 2, 2)
+reverse choices at (3, 3)
+reverse choices at (2, 3)
+('layers', ('E', 'E')) 91
+('layers', ('E', 'E', 'E')) 8
+('layers', ('E', 'F')) 155
+('layers', ('E', 'F', 'F')) 16
+('layers', ('E', 'F', 'F', 'F', 'F')) 4
+('layers', ('E',)) 113
+('layers', ()) 343
+complete 730
+descent checks 72322
+good words 18156
+restricted pairs 1550173
+Common word over 1101 tables in 78 steps of total length 742147 exponents [9665, 9459, 9475, 10086, 9111, 9465, 9561, 9555, 8651, 9406, 9813, 8554, 9100, 8305, 10027, 9891, 9364, 8530, 9337, 9193, 8872, 10987, 9459, 10107, 9753, 8869, 9460, 9689, 9914, 9154, 10272, 9665, 9711, 10744, 9937, 9576, 9491, 9599, 10059, 9337, 9132, 9517, 9064, 9919, 9110, 9193, 10234, 9789, 10299, 9203, 9632, 9379, 10134, 9525, 9980, 9419, 9707, 9338, 9445, 9915, 10201, 9221, 9500, 8854, 9125, 8601, 9390, 9343, 8631, 9028, 9449, 9750, 9267, 10105, 8810, 9907, 9748, 10002]
+Agreement after coding 232 distinct coded maps, exponent 360360
+== identity.py ==
+degree 1 eligible 4 several components 0 ambiguous between endpoints 0
+degree 2 eligible 147 several components 112 ambiguous between endpoints 34
+degree 3 eligible 33490 several components 31516 ambiguous between endpoints 20988
+== column.py ==
+q=14 cuts=1822 pairs=1658931 bits=238180 sha256=ad0df24543078250db3e30c3badbc4a2cc071c6d6cfccf3e9520260a7e48bbd2
+q=15 cuts=4530 pairs=10258185 bits=849206 sha256=23c907f1744a66c961fdf629b2ea483115ffa56a95948e11d60394faf6587ecd
+== protected.py ==
+14 working, 1277 cuts, 814726 pairs, 2831446 bits, e550bf311903ab846ace8eec9e041965db21869e62c59e9bebf7c1a0e91b636d
+15 working, 3264 cuts, 5325216 pairs, 5872111 bits, 356d47ef470293c3789632d52e1fbeb4a75b80c96ed004a62f0fb7735d290ecb
+== cuts.py ==
+eligible by components 33490 endpoint 12502
+14 states, length 73692818628 ones 14109757728 instructions 4977 endpoints 2048 0
+Checks [('global X,Y differ beyond components', 0), ('moving', 18), ('strict inclusion', 0), ('zero', 7603), (('rank', 1), 4227), (('rank', 2), 636), (('rank', 3), 36), (('step', 0), 36), (('step', 1), 4863)]
+17 states, length 152375756806 ones 33151462827 instructions 688 endpoints 65536 32768
+Checks [('global X,Y differ beyond components', 0), ('moving', 18), ('strict inclusion', 0), ('swap vs projection differ before lift', 0), ('zero', 7603), (('rank', 1), 4227), (('rank', 2), 636), (('rank', 3), 36), (('step', 0), 36), (('step', 1), 4863)]
+19 states, length 124320049872876 ones 23928165164772 instructions 920 endpoints 262144 131072
